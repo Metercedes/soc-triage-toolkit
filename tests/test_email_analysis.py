@@ -231,3 +231,24 @@ class TestBrandImpersonation:
     def test_address_embedded_in_display_name_is_flagged(self, tmp_path):
         report = self._report(tmp_path, '"billing@contoso.com"', "attacker@evil.top")
         assert "display name impersonation" in {o.check for o in report.observations}
+
+
+class TestReadmeExampleIsCurrent:
+    """The README shows real output, so it has to keep matching real output."""
+
+    def test_every_example_row_appears_in_the_real_report_in_order(self):
+        readme = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+        rows = [
+            line.strip()
+            for line in readme.splitlines()
+            if line.startswith("| high |") or line.startswith("| notable |")
+        ]
+        assert rows, "README no longer shows an example findings table"
+
+        report = to_markdown(analyse_file(PHISH))
+        position = -1
+        for row in rows:
+            found = report.find(row)
+            assert found != -1, f"README row is not in the real output: {row[:70]}"
+            assert found > position, f"README row is out of order: {row[:70]}"
+            position = found

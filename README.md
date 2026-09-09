@@ -11,9 +11,9 @@ $ soctriage email tests/fixtures/phishing_credential_harvest.eml
 | --- | --- | --- |
 | high | reply-to mismatch | From is no-reply@microsoft-account-services.top but replies go to billing-recovery@mail-refund-desk.top |
 | high | envelope sender mismatch | Return-Path domain sendgrid-relay-99.top does not match the From domain microsoft-account-services.top; SPF was evaluated against the envelope sender |
+| high | dmarc fail | DMARC=fail |
 | high | brand impersonation | display name claims 'microsoft' but the message is from microsoft-account-services.top |
 | high | link text disagrees with target | link reads microsoftonline.com but points at secure-verify.top |
-| high | dmarc fail | DMARC=fail |
 ```
 
 There is no score. A number would compress the useful part, which is precisely which header
@@ -33,7 +33,7 @@ soctriage email message.eml --json           # same analysis as JSON
 soctriage email message.eml -o report.md     # write to a file
 soctriage timeline message.eml               # delivery hops in time order
 soctriage ioc notes.txt --defang             # indicators from any text
-pytest                                       # 83 tests
+pytest                                       # 84 tests
 ```
 
 ## What it checks
