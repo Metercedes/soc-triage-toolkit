@@ -1,0 +1,16 @@
+Message-ID: <20260302.091500.13579@contoso.com>
+Date: Mon, 02 Mar 2026 09:15:00 +0000
+Subject: Sprint review notes
+From: Anna Nowak <a.nowak@contoso.com>
+To: team@contoso.com
+Return-Path: <a.nowak@contoso.com>
+Authentication-Results: mx.contoso.com; spf=pass smtp.mailfrom=contoso.com;
+ dkim=pass header.d=contoso.com; dmarc=pass
+Received: from mx01.contoso.com (10.20.5.11) by exch02.contoso.com
+ (10.20.5.30) with Microsoft SMTP Server; Mon, 02 Mar 2026 09:15:02 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Notes from today's review are on the wiki. See https://wiki.contoso.com/sprin=
+t-42

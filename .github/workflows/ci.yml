@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Tests
+        run: pytest -q
+      - name: Regenerate the example report and fail if it drifts
+        run: |
+          soctriage email tests/fixtures/phishing_credential_harvest.eml -o docs/example-report.md
+          git diff --exit-code docs/example-report.md
+      - name: Verify the documented example still runs
+        run: |
+          soctriage email tests/fixtures/phishing_credential_harvest.eml > /tmp/report.md
+          grep -q "reply-to mismatch" /tmp/report.md
+          grep -q "hxxps://login-microsoft\[.\]secure-verify\[.\]top" /tmp/report.md
+          soctriage email tests/fixtures/phishing_credential_harvest.eml --json | python -c "import json,sys; json.load(sys.stdin)"
