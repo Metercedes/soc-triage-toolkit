@@ -1,8 +1,11 @@
 # soc-triage-toolkit
 
-Turns a reported phishing message into an analyst report: which headers disagree with which, where
-the message actually came from, what the attachments hash to, and every indicator extracted and
-defanged. Output is Markdown for a ticket or JSON for a pipeline.
+Inspect a suspicious email locally. The report compares sender and reply domains, extracts
+indicators, hashes attachments and reconstructs the delivery hops recorded in the message.
+Markdown suits an investigation ticket. JSON preserves the fields for another tool.
+
+Received and Authentication-Results headers are claims made by mail systems. Establish which
+gateway your organisation trusts before using a header to attribute the message to a sender.
 
 ```
 $ soctriage email tests/fixtures/phishing_credential_harvest.eml
